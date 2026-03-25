@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Void Runner 3D</title>
+    <style>
+        /* CSS Reset and Body Setup */
+        body { 
+            margin: 0; 
+            overflow: hidden; 
+            background-color: #050510; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            user-select: none;
+        }
+
+        /* 3D Canvas Container */
+        #game-container { 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            z-index: 1; 
+        }
+
+        /* UI Overlay Layer */
+        #ui-layer { 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            z-index: 2; 
+            pointer-events: none; /* Let clicks pass through to the game if needed */
+            display: flex; 
+            flex-direction: column; 
+        }
+
+        /* Heads Up Display */
+        #hud { 
+            padding: 20px; 
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .hud-text {
+            color: #0ff; 
+            font-size: 28px; 
+            font-weight: 900;
+            text-shadow: 0 0 15px rgba(0, 255, 255, 0.8); 
+            letter-spacing: 2px;
+        }
+
+        /* Main Menu / Game Over Screen */
+        #menu-screen { 
+            position: absolute; 
+            top: 50%; 
+            left: 50%; 
+            transform: translate(-50%, -50%); 
+            text-align: center; 
+            pointer-events: auto; 
+            background: rgba(5, 5, 20, 0.85); 
+            padding: 50px; 
+            border: 2px solid #f0f; 
+            border-radius: 15px; 
+            box-shadow: 0 0 30px rgba(255, 0, 255, 0.5), inset 0 0 20px rgba(0, 255, 255, 0.2); 
+            backdrop-filter: blur(5px);
+            min-width: 300px;
+        }
+
+        h1 { 
+            color: #fff; 
+            margin-top: 0; 
+            font-size: 42px;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px #0ff, 0 0 20px #0ff, 0 0 40px #f0f; 
+            margin-bottom: 10px;
+        }
+
+        .instructions {
+            color: #aaa; 
+            margin-bottom: 30px;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .highlight { color: #f0f; font-weight: bold; }
+
+        /* Interactive Elements */
+        button { 
+            background: linear-gradient(45deg, #0ff, #f0f); 
+            color: #000; 
+            border: none; 
+            padding: 15px 40px; 
+            font-size: 22px; 
+            font-weight: 900; 
+            cursor: pointer; 
+            border-radius: 8px; 
+            transition: transform 0.1s, box-shadow 0.2s; 
+            text-transform: uppercase;
+        }
+
+        button:hover { 
+            transform: scale(1.05);
+            box-shadow: 0 0 25px #0ff; 
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        /* Utility Class */
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <div id="game-container"></div>
+
+    <div id="ui-layer">
+        <div id="hud" class="hidden">
+            <div class="hud-text">SCORE: <span id="score">0</span></div>
+            <div class="hud-text" style="color: #f0f;">SPEED: <span id="speed-multiplier">1.0</span>x</div>
+        </div>
+
+        <div id="menu-screen">
+            <h1 id="menu-title">Neon Void</h1>
+            <div class="instructions">
+                <p>Navigate the hyper-grid. Survive the obstacles.</p>
+                <p>Use <span class="highlight">A / D</span> or <span class="highlight">Left / Right Arrows</span> to move.</p>
+            </div>
+            <button id="start-btn">INITIALIZE</button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <script src="game.js"></script>
+
+</body>
+</html>
